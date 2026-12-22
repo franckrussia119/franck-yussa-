@@ -14,6 +14,8 @@ FROM node:20-alpine AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
+# Remove old files left over from earlier uploads (see scripts/prune.mjs)
+RUN node scripts/prune.mjs
 RUN npm run build
 
 # ---- Runtime ----
