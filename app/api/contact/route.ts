@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { SITE } from '@/lib/site'
+import { getContent } from '@/lib/content'
 
 // Contact form → email, via Resend (https://resend.com).
 // Environment variables (set them in Coolify → your app → Environment Variables):
 //   RESEND_API_KEY      required. Your Resend API key.
-//   CONTACT_TO_EMAIL    where messages arrive. Defaults to the email in lib/site.ts.
+//   CONTACT_TO_EMAIL    where messages arrive. Defaults to the public email set in /admin.
 //   CONTACT_FROM_EMAIL  sender, e.g. "Frank Yussa Website <contact@frankyussa.com>".
 //                       Needs a domain verified in Resend. Until then, leave it
 //                       empty: Resend's test sender is used, which can only
@@ -64,6 +64,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'not_configured' }, { status: 503 })
   }
 
+  const SITE = getContent().site
   const to = process.env.CONTACT_TO_EMAIL || SITE.email
   const from = process.env.CONTACT_FROM_EMAIL || 'Website contact form <onboarding@resend.dev>'
 
@@ -83,8 +84,8 @@ export async function POST(req: NextRequest) {
         from,
         to: [email],
         reply_to: to,
-        subject: 'Your message to Dr. Frank-Valere Yussa',
-        text: `Dear ${name},\n\nThank you for your message. I have received it and will reply personally, usually within two working days.\n\nKind regards,\nDr. Frank-Valere Yussa\n${SITE.url}`,
+        subject: `Your message to ${SITE.name}`,
+        text: `Dear ${name},\n\nThank you for your message. I have received it and will reply personally, usually within two working days.\n\nKind regards,\n${SITE.name}\n${SITE.url}`,
       }).catch((e) => console.error('Contact form: confirmation email failed', e))
     }
 

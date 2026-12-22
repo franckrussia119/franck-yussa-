@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Menu, X } from 'lucide-react'
 import Wordmark from './Wordmark'
-import SocialLinks from './SocialLinks'
+import SocialLinks, { type Social } from './SocialLinks'
 
 export const NAV_LINKS = [
   { href: '/skills', label: 'Expertise' },
@@ -15,7 +15,7 @@ export const NAV_LINKS = [
   { href: '/contact', label: 'Contact' },
 ]
 
-export default function Navbar() {
+export default function Navbar({ name, tagline, cta, social }: { name: string; tagline: string; cta: string; social: Social }) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const pathname = usePathname()
@@ -51,13 +51,13 @@ export default function Navbar() {
         }}
       >
         <div className="container" style={{ display: 'flex', alignItems: 'center', gap: '2rem' }}>
-          <Wordmark />
+          <Wordmark name={name} tagline={tagline} />
           <nav aria-label="Main" className="desktop-only" style={{ alignItems: 'center', gap: '1.6rem', marginLeft: 'auto' }}>
             {NAV_LINKS.map((l) => (
               <Link key={l.href} href={l.href} className="nav-link" aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</Link>
             ))}
           </nav>
-          <Link href="/contact" className="btn btn--brass desktop-only" style={{ minHeight: 42, padding: '0.6rem 1.15rem', fontSize: '0.92rem' }}>Book a consultation</Link>
+          <Link href="/contact" className="btn btn--brass desktop-only" style={{ minHeight: 42, padding: '0.6rem 1.15rem', fontSize: '0.92rem' }}>{cta}</Link>
           <button
             className="mobile-only"
             aria-label={open ? 'Close menu' : 'Open menu'}
@@ -81,8 +81,8 @@ export default function Navbar() {
               <Link key={l.href} href={l.href} style={mobileLink(isActive(l.href))}>{l.label}</Link>
             ))}
           </nav>
-          <Link href="/contact" className="btn btn--brass" style={{ marginTop: '2rem' }}>Book a consultation</Link>
-          <div style={{ marginTop: '2rem' }}><SocialLinks size={20} /></div>
+          <Link href="/contact" className="btn btn--brass" style={{ marginTop: '2rem' }}>{cta}</Link>
+          <div style={{ marginTop: '2rem' }}><SocialLinks social={social} size={20} /></div>
         </div>
       )}
     </>

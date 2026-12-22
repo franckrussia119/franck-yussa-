@@ -235,3 +235,9 @@ textarea.form-input { min-height: 160px; resize: vertical; }
   .about-ndop { width: 96px; }
   .about-photo { aspect-ratio: 4 / 4.6; }
 }
+
+/* Books */
+.book-item { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+.book-cover { aspect-ratio: 2 / 3; box-shadow: 0 24px 50px -24px rgba(15, 24, 48, 0.5); }
+.book-cover--blank { display: grid; place-items: center; padding: 1.5rem; background: var(--ink); color: #fff; font-family: var(--serif); font-size: 1.3rem; text-align: center; border-top: 4px solid var(--brass); }
+@media (max-width: 640px) { .book-item { grid-template-columns: minmax(0, 1fr); } .book-cover { max-width: 220px; } }

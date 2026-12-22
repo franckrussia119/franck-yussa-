@@ -3,15 +3,22 @@
 Next.js 14 site for Dr. Frank-Valere Yussa, PhD (corporate lawyer, economist,
 investment banker).
 
-## Editing content
+## Editing content: the admin page
 
-- **Email, social links, languages, regions, testimonials:** `lib/site.ts`.
-  Social icons appear automatically once a link is filled in; the testimonials
-  section appears on the homepage once at least one testimonial is added.
-- **Page text:** each page lives in `app/<page>/page.tsx` (homepage: `app/page.tsx`).
-- **Colours and typography:** design tokens at the top of `app/globals.css`.
-- **Photos:** `public/images/`. All images are stored locally; nothing is
-  loaded from the old WordPress site.
+All texts, photos, the email, phone, social links, experience, research,
+books, testimonials, languages and regions are edited at **`/admin`**
+(e.g. `https://frankyussa.com/admin`). Changes are live as soon as they are
+saved; no code change or redeploy is needed.
+
+- Sign in with the password set in the `ADMIN_PASSWORD` environment variable.
+- Each save keeps the previous version (the last 30, plus the original
+  content), under **Earlier versions**, so any mistake can be undone.
+- Uploaded photos are stored with the content in `DATA_DIR/uploads` and served
+  at `/media/...`.
+- Saved content lives in `DATA_DIR/content.json`. The built-in defaults (the
+  content before any edit) are in `lib/defaults.ts`; the admin forms are
+  described in `lib/schema.ts`.
+- Colours and typography: design tokens at the top of `app/globals.css`.
 
 Fonts (Libre Caslon and Hanken Grotesk) are installed as npm packages and
 served from the site itself.
@@ -24,7 +31,7 @@ a month). In Coolify → the application → Environment Variables, add:
 | Variable | Required | Value |
 |---|---|---|
 | `RESEND_API_KEY` | yes | API key from resend.com → API Keys |
-| `CONTACT_TO_EMAIL` | no | Inbox that receives messages (defaults to the email in `lib/site.ts`) |
+| `CONTACT_TO_EMAIL` | no | Inbox that receives messages (defaults to the public email set in `/admin`) |
 | `CONTACT_FROM_EMAIL` | recommended | e.g. `Frank Yussa Website <contact@frankyussa.com>` — requires verifying the domain in Resend |
 
 Without `CONTACT_FROM_EMAIL`, Resend's test sender is used, which can only
@@ -49,4 +56,9 @@ which requires it to match `package.json`.
 
 1. Application from this GitHub repo, build pack **Dockerfile**.
 2. Exposed port `3000`.
-3. Add the contact-form environment variables above.
+3. Environment variables: `ADMIN_PASSWORD` (at least 8 characters, for
+   `/admin`), plus the contact-form variables above.
+4. **Persistent storage:** Coolify → the application → Storages → add a volume
+   with destination path **`/app/data`**. Without it, every redeploy erases the
+   edits made in `/admin` and the uploaded photos.
+5. Back up `/app/data` from time to time: it holds all edits and photos.
