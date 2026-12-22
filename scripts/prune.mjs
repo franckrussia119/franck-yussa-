@@ -1,14 +1,15 @@
 // Runs during the Docker build, before `next build`.
 // Uploading a new version through GitHub's website adds and replaces files
 // but never deletes old ones. Old pages left behind can break the build, so
-// every file that is not listed in .release-files is removed from the build
+// every file that is not listed in scripts/release-files.txt is removed from the build
 // copy here (nothing is changed in the GitHub repository itself).
 import fs from 'node:fs'
 import path from 'node:path'
 
 const root = process.cwd()
-if (!fs.existsSync('.release-files')) { console.log('prune: no .release-files, skipping'); process.exit(0) }
-const keep = new Set(fs.readFileSync('.release-files', 'utf8').split('\n').map((l) => l.trim()).filter(Boolean))
+const LIST = 'scripts/release-files.txt'
+if (!fs.existsSync(LIST)) { console.log('prune: no ' + LIST + ', skipping'); process.exit(0) }
+const keep = new Set(fs.readFileSync(LIST, 'utf8').split('\n').map((l) => l.trim()).filter(Boolean))
 const SKIP = new Set(['node_modules', '.git', '.next'])
 let removed = 0
 
